@@ -1,0 +1,19 @@
+# Python dependencies for narra-motion
+#
+# Install:  pip install -r requirements.txt
+#
+# Also required as system packages (not pip):
+#   ffmpeg  - loudnorm two-pass mastering, frame export
+#   node + pnpm - Remotion Studio preview/render and scripts/*.mjs
+#
+# scripts/ae/bridge/ additionally needs `npm install` (puppeteer), which
+# downloads its own Chromium (~150 MB).
+
+numpy
+scipy
+soundfile
+soxr
+pillow
+
+# scripts/kepala-ekspresi.py only
+opencv-python

@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# npm / puppeteer (scripts/ae/bridge) — puppeteer pulls its own Chromium
+node_modules/
+
+# Per-project generated output
+*.wav
+*.mp3
+*.mp4
+studio/
+media/
+
+# Openverse SFX cache fetched at runtime by assets/sound/sfx_lib.py
+sfx_cache/

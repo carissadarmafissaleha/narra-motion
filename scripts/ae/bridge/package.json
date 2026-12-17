@@ -1,0 +1,10 @@
+{
+  "name": "narra-motion-ae-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "After Effects bridge helpers for the narra-motion skill (SVG to PNG export via headless Chromium).",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^25.10.0"
+  }
+}

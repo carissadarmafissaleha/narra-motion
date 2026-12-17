@@ -1,0 +1,87 @@
+/* Salin ke folder proyek & sesuaikan path file:/// ke lokasi media/fonts/*.ttf (Windows safe) */
+@font-face {
+  font-family: "Stack Sans Notch";
+  font-weight: 400;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/StackSansNotch-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Stack Sans Notch";
+  font-weight: 500;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/StackSansNotch-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Stack Sans Notch";
+  font-weight: 600;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/StackSansNotch-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Stack Sans Notch";
+  font-weight: 700;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/StackSansNotch-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Stack Sans Notch";
+  font-weight: 800;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/StackSansNotch-700.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 400;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/Inter-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 500;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/Inter-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 600;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/Inter-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 700;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/Inter-700.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-weight: 800;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/Inter-700.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/JetBrainsMono-400.ttf") format("truetype");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/JetBrainsMono-500.ttf") format("truetype");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/JetBrainsMono-600.ttf") format("truetype");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 700;
+  font-style: normal;
+  src: url("file:///PATH/TO/PROJECT/media/fonts/JetBrainsMono-700.ttf") format("truetype");
+}
