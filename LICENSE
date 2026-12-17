@@ -1,18 +1,7 @@
 MIT License
 
-narra-motion is a derivative work that combines two bodies of work:
-
-Copyright (c) 2026 Bang Tutorial
-  Portions derived from bang-motion 1.19.0
-  (https://github.com/bangtutorial/bang-motion, MIT): the anti-PPT and
-  deterministic-timeline image/edit rules, assets/starter-*.html, the AE bridge,
-  the Google generator, and the visual reference material. The original
-  attribution headers inside assets/starter-*.html are retained as MIT requires.
-
-Copyright (c) 2026 carissadarmafissaleha
-  Original narra-motion additions: the self-contained Openverse CC0 sound
-  pipeline, the shared Remotion Studio preview/render integration, and the
-  SKILL.md workflow that combines them.
+Copyright (c) 2026 Bang Tutorial (portions derived from bang-motion 1.19.0)
+Copyright (c) 2026 carissadarmafissaleha (original narra-motion additions)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -31,16 +20,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-
-NOTE ON THIRD-PARTY ATTRIBUTION
-
-This repository contains no CC BY-NC (non-commercial) material. The two files
-that previously carried adaptations of Lemo-Opuscar docs (Lemomo / LemoLab) —
-references/directing.md and references/sound.md — have been rewritten as
-original narra-motion documentation and are MIT like the rest of the repo.
-
-bang-motion 1.19.0 (https://github.com/bangtutorial/bang-motion) is MIT. Its
-attribution headers inside assets/starter-*.html are retained as MIT requires,
-and derived portions remain under the MIT grant above.
