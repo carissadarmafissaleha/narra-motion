@@ -17,7 +17,7 @@ Lokasi instalasi global: `~/.agents/skills/narra-motion` (dan `~/.gemini/config/
 narra-motion/
 ├─ SKILL.md                         instruksi utama (bang-motion + suara mandiri + Remotion Studio)
 ├─ README.md
-├─ LICENSE                          MIT + pengecualian CC BY-NC (lihat bagian Lisensi)
+├─ LICENSE                          MIT (dual notice: Bang Tutorial + carissadarmafissaleha)
 ├─ requirements.txt                 dependency Python
 ├─ install.ps1 / install.sh         installer 1-klik (menautkan ke ~/.agents & ~/.gemini)
 ├─ references/
@@ -54,6 +54,15 @@ narra-motion/
 - **AE bridge (`scripts/ae/bridge/`) saja:** butuh `npm install` di folder itu — `puppeteer` akan mengunduh Chromium sendiri (~150 MB).
 - **`scripts/google-gen.py`:** butuh paket `google-genai` (sudah termasuk di `requirements.txt`) + variabel lingkungan `GEMINI_API_KEY` (atau `GOOGLE_API_KEY`). Kunci **tidak pernah** disimpan di repo; script berhenti kalau variabelnya kosong.
 
+### Dependensi skill lain
+
+- **[`aistudio`](https://github.com/carissadarmafissaleha/aistudio-skills)** — dipakai untuk generate gambar/maskot lewat Google Flow (`/batch` → `Original size`). Skill ini mengemudikan Chrome lewat CDP, jadi tidak bergantung pada plugin tertentu. Tanpa `aistudio`, jalur Flow di `references/remotion-studio.md` §2 #9 tidak tersedia — fallback-nya tetap jalan: kirim `visual-prompts.md` siap salin ke user.
+- **`ffmpeg`** dipakai oleh `mix_geomotion.py`, `master-audio.py`, dan `export-frames.mjs`.
+
+### Catatan portabilitas
+
+`SKILL.md` masih merujuk permukaan tool **Google Antigravity** (`ask_question`, `invoke_subagent`, subagent `image-generator`, **Google Veo**) di beberapa bagian — total ~46 rujukan di 6 file. Skill ini tetap berjalan di agent lain karena setiap jalur punya fallback lokal (`scripts/google-gen.py`, prompt batch siap salin), tapi untuk port penuh ke Qoder/Claude Code bagian-bagian itu perlu dipetakan ulang ke tool yang setara.
+
 ## Memasang di Perangkat Baru (Antigravity / `agy`)
 
 Clone repo ini lalu jalankan installer 1-klik agar skill otomatis tertaut ke `~/.agents/skills/narra-motion` & `~/.gemini/config/skills/narra-motion`:
@@ -72,19 +81,19 @@ cd ~/.agents/skills/narra-motion
 sh install.sh
 ```
 
-## Lisensi — baca ini, cakupannya tidak seragam
+## Lisensi
 
-Repo ini **bukan MIT penuh**. Rinciannya ada di `LICENSE`.
+**MIT untuk seluruh repo** — lihat `LICENSE`. Hak cipta dibagi dua:
 
-| Cakupan | Lisensi |
+| Pemegang | Cakupan |
 | --- | --- |
-| Semua kode & aset, **kecuali** dua file di bawah | **MIT** — © 2026 Bang Tutorial (bagian turunan [bang-motion](https://github.com/bangtutorial/bang-motion) 1.19.0) dan © 2026 carissadarmafissaleha (tambahan asli narra-motion) |
-| `references/directing.md`<br>`references/sound.md` | **CC BY-NC 4.0** — © Lemomo / LemoLab. Memuat adaptasi sebagian teks mereka. **Nonkomersial, dan tidak disublisensikan sebagai MIT.** |
+| © 2026 Bang Tutorial | Bagian turunan [bang-motion](https://github.com/bangtutorial/bang-motion) 1.19.0 (MIT): hukum anti-PPT & timeline deterministik, `assets/starter-*.html`, AE bridge, generator Google, materi referensi visual |
+| © 2026 carissadarmafissaleha | Tambahan asli narra-motion: pipeline suara mandiri Openverse CC0, integrasi Remotion Studio, dan workflow `SKILL.md` yang menggabungkan keduanya |
 
-Artinya:
+Boleh dipakai, diubah, dan dikomersialkan. Satu kewajiban: **atribusi MIT bang-motion di header `assets/starter-*.html` harus dipertahankan.**
 
-- Boleh pakai, ubah, dan komersialkan **kode dan asetnya** (starter HTML, script Python/Node, pipeline suara, integrasi Remotion Studio).
-- **Tidak boleh** memakai `references/directing.md` dan `references/sound.md` untuk keperluan komersial. Keduanya tetap tunduk pada [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/legalcode) — lihat baris atribusi di bagian atas masing-masing file.
-- Atribusi MIT bang-motion di header `assets/starter-*.html` wajib dipertahankan.
+### Tidak ada materi nonkomersial di repo ini
 
-Kedua file CC BY-NC itu **sengaja tetap disertakan** karena `SKILL.md` merujuknya 29 kali sebagai acuan kerja (Hukum #5, langkah `0b`/`5b`/`6b`, `sound.md §2 §5 §6 §8`, `directing.md §6 §7 §9`). Mengeluarkannya akan membuat skill tidak bisa menjalankan pipeline suara dan penyutradaraannya.
+`references/directing.md` dan `references/sound.md` sebelumnya memuat adaptasi docs Lemo-Opuscar (Lemomo / LemoLab) berlisensi **CC BY-NC 4.0**, yang tidak kompatibel dengan MIT dan melarang pemakaian komersial. Keduanya **sudah ditulis ulang sebagai dokumentasi asli narra-motion** dan kini MIT seperti sisanya.
+
+Yang dipertahankan dari versi lama: penomoran section (§1–§10 dan §1–§8) karena `SKILL.md` merujuknya 29 kali sebagai acuan kerja (`sound.md §2 §4 §5 §6 §8`, `directing.md §6 §7 §9`), seluruh fakta teknis tentang kode skill ini (nama fungsi, parameter DSP, target LUFS, urutan perintah), dan semua tautan silang ke tool sendiri.

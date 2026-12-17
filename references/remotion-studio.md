@@ -89,8 +89,10 @@ root-workspace/
    - 12 sprite PNG transparan (`owl_{left,right}_{closed,talk_half,talk_wide,blink,wing_explain,wing_point}.png`) di `<slug>/media/mascot/`.
    - Bangkitkan `mascot-lipsync.ts` via `python <skill>/scripts/gen-mascot-lipsync.py --vo sound/vo.wav --reels-vo sound/vo_reels.wav -o mascot-lipsync.ts`.
    - Slot tetap per layout portrait (`w` 362–460 px, drift ≤ 24 px, aman dari safe area Reels `x > 940` dan `y > 1600`), plus SFX `pop`/`swish` yang dibaca dari array lip-sync yang sama.
-9. **Generate Gambar via Google Flow (`antigravity-flow`):**
-   - Gunakan `flow.google.com` (`Nano Banana 2.1`, `16:9`) via `browser` subagent (`Model: "flash"`), atau fallback kirim prompt batch siap salin (`visual-prompts.md`) jika kuota `image-generator` habis.
+9. **Generate Gambar via Google Flow (skill `aistudio`):**
+   - Tulis `<slug>/visual-prompts.md` sebagai blok `/batch`: baris prefix berisi rasio (`16:9`) + gaya bersama, lalu baris bernomor `N. namafile.png — prompt`. Jalankan `node <aistudio>/scripts/flow_batch_image.mjs --input <slug>/visual-prompts.md --output-dir <slug>/media/raw` — skill itu membuka `flow.google.com`, membuat **New project**, mengaktifkan **Flow Agent**, mengantrekan seluruh batch sekali jalan (bukan satu per satu), mengklik **Download project**, lalu mengekstrak zip dan mencocokkan nama file pada ukuran **`Original size`**.
+   - Preview parser tanpa membuka browser: tambah `--dry-run` untuk memastikan jumlah prompt, rasio terdeteksi, dan nama file target sudah benar sebelum menghabiskan kuota.
+   - Fallback bila kuota *image generation* habis (`429 RESOURCE_EXHAUSTED` / `503`): kirim `visual-prompts.md` siap salin ke user (lengkap dengan nama file target, rasio, dan latar `#FFFFFF` polos) agar user men-generate sendiri dan menaruh hasilnya di `<slug>/media/raw/`.
    - Hapus rekaman browser sementara (`recording*.mp4`) bila tidak diminta user.
 10. **Thumbnail YouTube (16:9) & Reels (9:16) Wajib:**
     - Daftarkan sebagai `<Still>` (`<slug>-thumb-yt` & `<slug>-thumb-reels`) di `<slug>/remotion.tsx` dan render ke `<slug>/out/<slug>-thumb-youtube.png` & `<slug>/out/<slug>-thumb-reels.png` dengan `pnpm exec remotion still`, lalu inspeksi visual keduanya dengan `read_file`.

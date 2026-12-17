@@ -34,17 +34,13 @@ SOFTWARE.
 
 ---------------------------------------------------------------------------
 
-EXCEPTION — the following two files are NOT covered by the MIT grant above:
+NOTE ON THIRD-PARTY ATTRIBUTION
 
-  references/directing.md
-  references/sound.md
+This repository contains no CC BY-NC (non-commercial) material. The two files
+that previously carried adaptations of Lemo-Opuscar docs (Lemomo / LemoLab) —
+references/directing.md and references/sound.md — have been rewritten as
+original narra-motion documentation and are MIT like the rest of the repo.
 
-These contain partial adaptations of text licensed under
-CC BY-NC 4.0 (Attribution-NonCommercial 4.0 International),
-copyright (c) Lemomo / LemoLab.
-
-Those two files remain under CC BY-NC 4.0 and are not MIT-licensed. They may
-not be used commercially and may not be sublicensed under MIT. Everything else
-in this repository is MIT as granted above.
-
-License text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+bang-motion 1.19.0 (https://github.com/bangtutorial/bang-motion) is MIT. Its
+attribution headers inside assets/starter-*.html are retained as MIT requires,
+and derived portions remain under the MIT grant above.
