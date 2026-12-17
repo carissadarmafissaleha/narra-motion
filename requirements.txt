@@ -15,5 +15,8 @@ soundfile
 soxr
 pillow
 
-# scripts/kepala-ekspresi.py only
+# scripts/kepala-ekspresi.py and scripts/google-gen.py
 opencv-python
+
+# scripts/google-gen.py only (Gemini image / video / TTS generation)
+google-genai

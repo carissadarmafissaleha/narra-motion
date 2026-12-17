@@ -50,9 +50,9 @@ narra-motion/
     pip install -r requirements.txt
     ```
   - Mesin DSP ringkas terpasang langsung di `assets/sound/mix_geomotion.py`, dan SFX diambil otomatis (CC0) lewat `assets/sound/sfx_lib.py`.
-- **`scripts/kepala-ekspresi.py` saja:** butuh `opencv-python` (sudah termasuk di `requirements.txt`).
+- **`scripts/kepala-ekspresi.py` dan `scripts/google-gen.py`:** butuh `opencv-python` (sudah termasuk di `requirements.txt`).
 - **AE bridge (`scripts/ae/bridge/`) saja:** butuh `npm install` di folder itu — `puppeteer` akan mengunduh Chromium sendiri (~150 MB).
-- **`scripts/google-gen.py`:** butuh variabel lingkungan `GEMINI_API_KEY` (atau `GOOGLE_API_KEY`) + `pip install google-genai`. Kunci **tidak pernah** disimpan di repo; script berhenti kalau variabelnya kosong.
+- **`scripts/google-gen.py`:** butuh paket `google-genai` (sudah termasuk di `requirements.txt`) + variabel lingkungan `GEMINI_API_KEY` (atau `GOOGLE_API_KEY`). Kunci **tidak pernah** disimpan di repo; script berhenti kalau variabelnya kosong.
 
 ## Memasang di Perangkat Baru (Antigravity / `agy`)
 
